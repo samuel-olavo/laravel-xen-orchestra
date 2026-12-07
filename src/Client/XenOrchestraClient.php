@@ -66,7 +66,17 @@ use SamuelOlavo\XenOrchestra\Resources\VirtualMachineTemplates;
  */
 class XenOrchestraClient
 {
-    public const VERSION = '1.2.0';
+    public const VERSION = '1.3.0';
+
+    public function browserMedia(): \SamuelOlavo\XenOrchestra\Resources\BrowserMedia
+    {
+        return new \SamuelOlavo\XenOrchestra\Resources\BrowserMedia($this);
+    }
+
+    public function v2v(): \SamuelOlavo\XenOrchestra\Resources\V2v
+    {
+        return new \SamuelOlavo\XenOrchestra\Resources\V2v($this);
+    }
 
     public function plugins(): \SamuelOlavo\XenOrchestra\Resources\Plugins
     {
@@ -396,8 +406,16 @@ class XenOrchestraClient
     protected function buildQuery(array $query): string
     {
         $parts = [];
+        $filePaths = [];
 
         foreach ($query as $key => $value) {
+            // File names can contain commas: REST file restore expects repeated paths keys.
+            if ($key === 'paths' && is_array($value)) {
+                foreach ($value as $path) {
+                    $filePaths[] = 'paths='.rawurlencode($path);
+                }
+                continue;
+            }
             if ($value === null || $value === false || $value === []) {
                 continue;
             }
@@ -409,7 +427,9 @@ class XenOrchestraClient
             };
         }
 
-        return http_build_query($parts, '', '&', PHP_QUERY_RFC3986);
+        $encoded = http_build_query($parts, '', '&', PHP_QUERY_RFC3986);
+
+        return implode('&', array_filter([$encoded, ...$filePaths], static fn ($part) => $part !== ''));
     }
 
     // ---------------------------------------------------------------------

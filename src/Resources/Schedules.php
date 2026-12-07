@@ -18,4 +18,10 @@ class Schedules extends Resource
     {
         return Schedule::class;
     }
+
+    /** Returns the new identity without an implicit refresh. */
+    public function create(array $attributes): Schedule
+    {
+        return new Schedule((array) $this->client->post($this->endpoint(), $attributes), $this->client);
+    }
 }

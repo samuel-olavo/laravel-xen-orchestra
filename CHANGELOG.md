@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.3.0 — 2026-12-07
+
+Targets Xen Orchestra 6.11.0 / REST API 0.43.1, revision `ed86fbec1730ed7a1668e695f9649f117b6aa9e0`.
+
+### Added
+
+- Backup file/partition browsing and streamed ZIP/TGZ file downloads with encoded IDs and repeated path parameters.
+- Creation, updates and deletion of backup jobs and schedules.
+- V2V status/inventory helpers and VMware VM imports into pools.
+- Rolling pool update resumption, host management IP moves and ISO import from URL.
+- Proxy health and updater state reads.
+- Browser media collection, ejection and insertion of existing ISO sessions.
+- SDN global private network creation across pools.
+- Pinned inventory of 303 non-deprecated controller routes plus eight plugin-specific routes.
+
+### Compatibility and validation
+
+Existing PHP method signatures are unchanged. XO 6.11 now attempts to restore pending state when finalizing rolling updates by default; `force: true` skips restoration. Proxy URLs no longer contain connection information. Review the [1.3 migration guide](docs/usage-1.3.md) before upgrading automation.
+
+Tests use PHP 8.4.26 and a fake HTTP transport. No live-appliance integration tests were performed. See [coverage](docs/rest-api-0.43.md) and [release notes](docs/releases/v1.3.0.md).
+
+Upstream: [XO 6.11 announcement](https://xen-orchestra.com/blog/xen-orchestra-6-11/). Thank you to the Vates and Xen Orchestra team and the community for their continued work and feedback.
+
 ## 1.2.0 — 2026-10-30
 
 Targets Xen Orchestra 6.10.0 / REST API 0.41.1, revision `b477167b41f2ac401e7d8c852c139566b9fe756e`.

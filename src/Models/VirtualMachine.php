@@ -26,6 +26,10 @@ class VirtualMachine extends Model
     use HasTasks;
     use HydratesModels;
     use UpdatesObject;
+    public function insertBrowserIso(string $browserMediaId, bool $sync = false): Task
+    {
+        return $this->action('insert_browser_iso', compact('browserMediaId'), $sync);
+    }
 
     public function cloneVm(array $attributes = [], bool $sync = false): Task
     {

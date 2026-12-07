@@ -10,4 +10,15 @@ class Proxy extends Model
     {
         return 'proxies';
     }
+
+    public function health(): array
+    {
+        return (array) $this->client->get($this->path('health'));
+    }
+
+    /** XO selects the updater channel before reading its state. */
+    public function applianceUpdaterState(): array
+    {
+        return (array) $this->client->get($this->path('appliance_updater_state'));
+    }
 }

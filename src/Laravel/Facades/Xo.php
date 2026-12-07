@@ -10,6 +10,8 @@ use SamuelOlavo\XenOrchestra\Client\XenOrchestraClient;
 use SamuelOlavo\XenOrchestra\Testing\FakeHttpClient;
 
 /**
+ * @method static \SamuelOlavo\XenOrchestra\Resources\BrowserMedia browserMedia()
+ * @method static \SamuelOlavo\XenOrchestra\Resources\V2v v2v()
  * @method static \SamuelOlavo\XenOrchestra\Resources\Plugins plugins()
  * @method static \SamuelOlavo\XenOrchestra\Resources\VirtualMachines vms()
  * @method static \SamuelOlavo\XenOrchestra\Models\VirtualMachine vm(string $id, array $fields = [])

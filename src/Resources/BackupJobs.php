@@ -18,4 +18,10 @@ class BackupJobs extends Resource
     {
         return BackupJob::class;
     }
+
+    /** Returns the new identity without an implicit refresh. */
+    public function create(array $attributes): BackupJob
+    {
+        return new BackupJob((array) $this->client->post($this->endpoint(), $attributes), $this->client);
+    }
 }

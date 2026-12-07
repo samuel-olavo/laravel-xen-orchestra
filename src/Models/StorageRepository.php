@@ -21,6 +21,11 @@ class StorageRepository extends Model
     use HasMessages;
     use HasTags;
     use HasTasks;
+    /** XO downloads the HTTP(S) URL into an ISO SR. */
+    public function importVdiFromUrl(array $attributes, bool $sync = false): Task
+    {
+        return $this->action('import_vdi_from_url', $attributes, $sync);
+    }
 
     public static function endpoint(): string
     {

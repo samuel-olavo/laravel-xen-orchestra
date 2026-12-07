@@ -8,6 +8,9 @@ use SamuelOlavo\XenOrchestra\Concerns\RunsActions;
 
 class Schedule extends Model
 {
+    use \SamuelOlavo\XenOrchestra\Concerns\UpdatesObject;
+    use \SamuelOlavo\XenOrchestra\Concerns\DeletesObject;
+
     use RunsActions;
     public static function endpoint(): string
     {

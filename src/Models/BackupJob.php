@@ -6,6 +6,9 @@ namespace SamuelOlavo\XenOrchestra\Models;
 
 class BackupJob extends Model
 {
+    use \SamuelOlavo\XenOrchestra\Concerns\UpdatesObject;
+    use \SamuelOlavo\XenOrchestra\Concerns\DeletesObject;
+
     public static function endpoint(): string
     {
         return 'backup-jobs';

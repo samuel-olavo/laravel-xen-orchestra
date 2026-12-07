@@ -22,6 +22,10 @@ class Host extends Model
     use HasTasks;
     use HydratesModels;
     use RunsActions;
+    public function moveManagementIp(string $pifId, bool $sync = false): Task
+    {
+        return $this->action('move_management_ip', compact('pifId'), $sync);
+    }
 
     /** Options include evacuate, autoEnable, force and vmIdsToForceMigrate. */
     public function disable(array $options = [], bool $sync = false): Task

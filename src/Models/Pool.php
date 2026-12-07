@@ -20,6 +20,15 @@ class Pool extends Model
     use HasTags;
     use HasTasks;
     use HydratesModels;
+    public function resumeRollingUpdate(array $attributes = [], bool $sync = false): Task
+    {
+        return $this->action('resume_rolling_update', $attributes, $sync);
+    }
+
+    public function importVmsFromVmware(array $attributes, bool $sync = false): Task
+    {
+        return $this->action('import_vms_from_vmware', $attributes, $sync);
+    }
 
     public static function endpoint(): string
     {
@@ -84,7 +93,7 @@ class Pool extends Model
         return (array) $this->client->get($this->path('rolling_update_recovery'));
     }
 
-    /** Force abandons unrestored items; it does not repair the pool. */
+    /** XO 6.11 restores pending items by default; force skips restoration and abandons them. */
     public function finalizeRollingUpdate(bool $sync = false, ?bool $force = null): Task
     {
         return $this->action('finalize_rolling_update', $force === null ? [] : compact('force'), $sync);

@@ -1,5 +1,7 @@
 # XO 6.9 / REST API 0.40.2
 
+For XO 6.11 and later, read the [1.3 migration notes](usage-1.3.md): rolling update finalization now attempts restoration by default.
+
 Version 1.1.0 adds to the [existing usage guide](usage-1.0.md). Existing calls remain compatible; new endpoints and options require the corresponding server support.
 
 ## Live backup disks
