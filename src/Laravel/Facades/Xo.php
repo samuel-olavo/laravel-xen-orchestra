@@ -11,6 +11,8 @@ use SamuelOlavo\XenOrchestra\Testing\FakeHttpClient;
 
 /**
  * @method static \SamuelOlavo\XenOrchestra\Resources\BrowserMedia browserMedia()
+ * @method static \SamuelOlavo\XenOrchestra\Resources\XoConfigBackupArchives xoConfigBackupArchives()
+ * @method static \SamuelOlavo\XenOrchestra\Resources\AuditRecords auditRecords()
  * @method static \SamuelOlavo\XenOrchestra\Resources\V2v v2v()
  * @method static \SamuelOlavo\XenOrchestra\Resources\Plugins plugins()
  * @method static \SamuelOlavo\XenOrchestra\Resources\VirtualMachines vms()

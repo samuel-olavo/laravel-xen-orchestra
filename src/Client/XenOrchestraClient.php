@@ -66,11 +66,21 @@ use SamuelOlavo\XenOrchestra\Resources\VirtualMachineTemplates;
  */
 class XenOrchestraClient
 {
-    public const VERSION = '1.3.0';
+    public const VERSION = '1.4.0';
 
     public function browserMedia(): \SamuelOlavo\XenOrchestra\Resources\BrowserMedia
     {
         return new \SamuelOlavo\XenOrchestra\Resources\BrowserMedia($this);
+    }
+
+    public function xoConfigBackupArchives(): \SamuelOlavo\XenOrchestra\Resources\XoConfigBackupArchives
+    {
+        return new \SamuelOlavo\XenOrchestra\Resources\XoConfigBackupArchives($this);
+    }
+
+    public function auditRecords(): \SamuelOlavo\XenOrchestra\Resources\AuditRecords
+    {
+        return new \SamuelOlavo\XenOrchestra\Resources\AuditRecords($this);
     }
 
     public function v2v(): \SamuelOlavo\XenOrchestra\Resources\V2v

@@ -1,0 +1,380 @@
+[
+    {
+        "method": "DELETE",
+        "template": "/pifs/{id}",
+        "path": "/pifs/object",
+        "target": "model",
+        "call": "delete",
+        "args": [],
+        "kind": "empty",
+        "model": "PhysicalInterface"
+    },
+    {
+        "method": "DELETE",
+        "template": "/proxies/{id}",
+        "path": "/proxies/object",
+        "target": "model",
+        "call": "delete",
+        "args": [],
+        "kind": "empty",
+        "model": "Proxy"
+    },
+    {
+        "method": "DELETE",
+        "template": "/users/{id}/authentication_tokens/{authenticationTokenId}",
+        "path": "/users/object/authentication_tokens/token",
+        "target": "model",
+        "call": "deleteAuthenticationToken",
+        "args": [
+            "token"
+        ],
+        "kind": "empty",
+        "model": "User"
+    },
+    {
+        "method": "DELETE",
+        "template": "/vifs/{id}/trunks/{vlan}",
+        "path": "/vifs/object/trunks/42",
+        "target": "model",
+        "call": "removeTrunk",
+        "args": [
+            42
+        ],
+        "kind": "empty",
+        "model": "VirtualInterface"
+    },
+    {
+        "method": "GET",
+        "template": "/docs/swagger.json",
+        "path": "/docs/swagger.json",
+        "target": "client",
+        "call": "openApi",
+        "args": [],
+        "kind": "array"
+    },
+    {
+        "method": "GET",
+        "template": "/plugins/audit/records",
+        "path": "/plugins/audit/records",
+        "target": "resource",
+        "call": "get",
+        "args": [],
+        "kind": "collection",
+        "accessor": "auditRecords"
+    },
+    {
+        "method": "GET",
+        "template": "/plugins/audit/records/{id}",
+        "path": "/plugins/audit/records/object",
+        "target": "resource",
+        "call": "find",
+        "args": [
+            "object"
+        ],
+        "kind": "object",
+        "accessor": "auditRecords"
+    },
+    {
+        "method": "GET",
+        "template": "/plugins/ipmi-sensors/hosts/{id}/ipmi",
+        "path": "/plugins/ipmi-sensors/hosts/object/ipmi",
+        "target": "model",
+        "call": "ipmi",
+        "args": [],
+        "kind": "array",
+        "model": "Host"
+    },
+    {
+        "method": "GET",
+        "template": "/pools/{id}/rolling_update_precheck",
+        "path": "/pools/object/rolling_update_precheck",
+        "target": "model",
+        "call": "rollingUpdatePrecheck",
+        "args": [],
+        "kind": "array",
+        "model": "Pool"
+    },
+    {
+        "method": "GET",
+        "template": "/xo-config-backup-archives",
+        "path": "/xo-config-backup-archives",
+        "target": "resource",
+        "call": "get",
+        "args": [],
+        "kind": "collection",
+        "accessor": "xoConfigBackupArchives"
+    },
+    {
+        "method": "GET",
+        "template": "/xo-config-backup-archives/{id}",
+        "path": "/xo-config-backup-archives/object",
+        "target": "resource",
+        "call": "find",
+        "args": [
+            "object"
+        ],
+        "kind": "object",
+        "accessor": "xoConfigBackupArchives"
+    },
+    {
+        "method": "PATCH",
+        "template": "/proxies/{id}",
+        "path": "/proxies/object",
+        "target": "model",
+        "call": "update",
+        "args": [
+            {
+                "name": "proxy"
+            }
+        ],
+        "kind": "object",
+        "model": "Proxy"
+    },
+    {
+        "method": "PATCH",
+        "template": "/users/{id}/authentication_tokens/{authenticationTokenId}",
+        "path": "/users/object/authentication_tokens/token",
+        "target": "model",
+        "call": "updateAuthenticationToken",
+        "args": [
+            "token",
+            null
+        ],
+        "kind": "empty",
+        "model": "User"
+    },
+    {
+        "method": "POST",
+        "template": "/backup-archives/actions/delete",
+        "path": "/backup-archives/actions/delete",
+        "target": "resource",
+        "call": "deleteMany",
+        "args": [
+            [
+                "archive"
+            ]
+        ],
+        "kind": "task",
+        "accessor": "backupArchives"
+    },
+    {
+        "method": "POST",
+        "template": "/backup-archives/{id}/actions/health_check",
+        "path": "/backup-archives/object/actions/health_check",
+        "target": "model",
+        "call": "healthCheck",
+        "args": [
+            "sr"
+        ],
+        "kind": "task",
+        "model": "BackupArchive"
+    },
+    {
+        "method": "POST",
+        "template": "/pifs/{id}/actions/forget",
+        "path": "/pifs/object/actions/forget",
+        "target": "model",
+        "call": "forget",
+        "args": [],
+        "kind": "task",
+        "model": "PhysicalInterface"
+    },
+    {
+        "method": "POST",
+        "template": "/plugins/sdn-controller/networks/{id}/actions/add_traffic_rule",
+        "path": "/plugins/sdn-controller/networks/object/actions/add_traffic_rule",
+        "target": "model",
+        "call": "addTrafficRule",
+        "args": [
+            []
+        ],
+        "kind": "task",
+        "model": "Network"
+    },
+    {
+        "method": "POST",
+        "template": "/plugins/sdn-controller/networks/{id}/actions/delete_traffic_rule",
+        "path": "/plugins/sdn-controller/networks/object/actions/delete_traffic_rule",
+        "target": "model",
+        "call": "deleteTrafficRule",
+        "args": [
+            []
+        ],
+        "kind": "task",
+        "model": "Network"
+    },
+    {
+        "method": "POST",
+        "template": "/plugins/sdn-controller/networks/{id}/actions/update_traffic_rule",
+        "path": "/plugins/sdn-controller/networks/object/actions/update_traffic_rule",
+        "target": "model",
+        "call": "updateTrafficRule",
+        "args": [
+            []
+        ],
+        "kind": "task",
+        "model": "Network"
+    },
+    {
+        "method": "POST",
+        "template": "/plugins/sdn-controller/pools/actions/create_private_network",
+        "path": "/plugins/sdn-controller/pools/actions/create_private_network",
+        "target": "resource",
+        "call": "createPrivateNetwork",
+        "args": [
+            []
+        ],
+        "kind": "task",
+        "accessor": "pools"
+    },
+    {
+        "method": "POST",
+        "template": "/plugins/sdn-controller/vifs/{id}/actions/add_traffic_rule",
+        "path": "/plugins/sdn-controller/vifs/object/actions/add_traffic_rule",
+        "target": "model",
+        "call": "addTrafficRule",
+        "args": [
+            []
+        ],
+        "kind": "task",
+        "model": "VirtualInterface"
+    },
+    {
+        "method": "POST",
+        "template": "/plugins/sdn-controller/vifs/{id}/actions/delete_traffic_rule",
+        "path": "/plugins/sdn-controller/vifs/object/actions/delete_traffic_rule",
+        "target": "model",
+        "call": "deleteTrafficRule",
+        "args": [
+            []
+        ],
+        "kind": "task",
+        "model": "VirtualInterface"
+    },
+    {
+        "method": "POST",
+        "template": "/plugins/sdn-controller/vifs/{id}/actions/update_traffic_rule",
+        "path": "/plugins/sdn-controller/vifs/object/actions/update_traffic_rule",
+        "target": "model",
+        "call": "updateTrafficRule",
+        "args": [
+            []
+        ],
+        "kind": "task",
+        "model": "VirtualInterface"
+    },
+    {
+        "method": "POST",
+        "template": "/pools/{id}/actions/restore_rolling_update_item",
+        "path": "/pools/object/actions/restore_rolling_update_item",
+        "target": "model",
+        "call": "restoreRollingUpdateItem",
+        "args": [
+            {
+                "type": "vm",
+                "id": "vm"
+            }
+        ],
+        "kind": "task",
+        "model": "Pool"
+    },
+    {
+        "method": "POST",
+        "template": "/proxies/{id}/actions/upgrade",
+        "path": "/proxies/object/actions/upgrade",
+        "target": "model",
+        "call": "upgrade",
+        "args": [],
+        "kind": "task",
+        "model": "Proxy"
+    },
+    {
+        "method": "POST",
+        "template": "/users/{id}/actions/change_password",
+        "path": "/users/object/actions/change_password",
+        "target": "model",
+        "call": "changePassword",
+        "args": [
+            "new"
+        ],
+        "kind": "empty",
+        "model": "User"
+    },
+    {
+        "method": "POST",
+        "template": "/users/{id}/actions/disable_otp",
+        "path": "/users/object/actions/disable_otp",
+        "target": "model",
+        "call": "disableOtp",
+        "args": [],
+        "kind": "task",
+        "model": "User"
+    },
+    {
+        "method": "POST",
+        "template": "/users/{id}/actions/enable_otp",
+        "path": "/users/object/actions/enable_otp",
+        "target": "model",
+        "call": "enableOtp",
+        "args": [
+            "012345",
+            "secret"
+        ],
+        "kind": "task",
+        "model": "User"
+    },
+    {
+        "method": "POST",
+        "template": "/vifs/{id}/actions/change_mac",
+        "path": "/vifs/object/actions/change_mac",
+        "target": "model",
+        "call": "changeMac",
+        "args": [
+            "02:00:00:00:00:01"
+        ],
+        "kind": "task",
+        "model": "VirtualInterface"
+    },
+    {
+        "method": "POST",
+        "template": "/vms/{id}/actions/convert_to_template",
+        "path": "/vms/object/actions/convert_to_template",
+        "target": "model",
+        "call": "convertToTemplate",
+        "args": [],
+        "kind": "task",
+        "model": "VirtualMachine"
+    },
+    {
+        "method": "POST",
+        "template": "/vms/{id}/actions/eject_cd",
+        "path": "/vms/object/actions/eject_cd",
+        "target": "model",
+        "call": "ejectCd",
+        "args": [],
+        "kind": "task",
+        "model": "VirtualMachine"
+    },
+    {
+        "method": "POST",
+        "template": "/xo-config-backup-archives/{id}/actions/restore",
+        "path": "/xo-config-backup-archives/object/actions/restore",
+        "target": "model",
+        "call": "restore",
+        "args": [],
+        "kind": "task",
+        "model": "XoConfigBackupArchive"
+    },
+    {
+        "method": "PUT",
+        "template": "/vifs/{id}/trunks/{vlan}",
+        "path": "/vifs/object/trunks/42",
+        "target": "model",
+        "call": "addTrunk",
+        "args": [
+            42
+        ],
+        "kind": "empty",
+        "model": "VirtualInterface"
+    }
+]

@@ -81,6 +81,7 @@ class StorageRepository extends Model
         return $this->action('forget', sync: $sync);
     }
 
+    /** XO 6.12 accepts format=vhd (default), raw or qcow2. Legacy raw remains available. */
     public function importVdi(StreamInterface $source, array $query = []): VirtualDisk
     {
         $response = $this->client->upload('POST', $this->path('vdis'), $source, $query);

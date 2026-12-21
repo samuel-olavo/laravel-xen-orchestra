@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0 — Unreleased
+
+Laravel Xen Orchestra 1.4.0 targets [XO 6.12.0](https://github.com/vatesfr/xen-orchestra/commit/e1d28b043aad08bc32f95ecd3073a515fe5b5fab) and REST API 0.45.1.
+
+- Manage passwords, OTP and individual authentication tokens.
+- Check backup health, delete archives in batches and browse or restore XO configuration backups.
+- Run pool prechecks, recover individual items, and edit, upgrade or delete proxies.
+- Convert VMs to templates, eject CDs, manage VLAN trunks, change MAC addresses and remove or forget PIFs.
+- Read audit records with the optional audit plugin. Compare local Swagger exports with the new PHP tool.
+
+XO 6.12 rejects passwords in user PATCH requests. Use `changePassword()` instead. Changing a MAC creates a new VIF ID. Use the replacement ID returned by XO. For disk uploads use format=raw, vhd or qcow2 instead of the deprecated raw flag.
+
+The supplied export contains 336 active operations. Tests use a fake transport. No live appliance was used.
+
 ## 1.3.0 â€” 2026-12-07
 
 Targets Xen Orchestra 6.11.0 / REST API 0.43.1, revision `ed86fbec1730ed7a1668e695f9649f117b6aa9e0`.

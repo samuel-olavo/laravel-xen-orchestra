@@ -62,4 +62,9 @@ class BackupArchive extends Model
 
         return Task::fromActionResponse($payload, $this->client, $sync);
     }
+
+    public function healthCheck(string $srId, bool $sync = false): Task
+    {
+        return $this->action('health_check', ['srId' => $srId], $sync);
+    }
 }

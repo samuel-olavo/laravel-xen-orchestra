@@ -17,6 +17,8 @@ final class ModelResolver
     /** @var array<string, class-string<Model>> */
     private const MAP = [
         'browser-media' => BrowserMedia::class,
+        'xo-config-backup-archives' => XoConfigBackupArchive::class,
+        'plugins/audit/records' => AuditRecord::class,
         'plugins' => Plugin::class,
         'vm-controllers' => VirtualMachineController::class,
         'vdi-snapshots' => VirtualDiskSnapshot::class,
@@ -72,6 +74,10 @@ final class ModelResolver
         // Drop the API prefix when the href is absolute.
         if (($segments[0] ?? null) === 'rest' && str_starts_with((string) ($segments[1] ?? ''), 'v')) {
             $segments = array_slice($segments, 2);
+        }
+
+        if (array_slice($segments, 0, 3) === ['plugins', 'audit', 'records']) {
+            return 'plugins/audit/records';
         }
 
         return $segments[0] ?? null;

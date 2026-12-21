@@ -78,4 +78,20 @@ class VirtualInterface extends Model
 
         return Task::fromActionResponse($payload, $this->client, $sync);
     }
+
+    public function addTrunk(int $vlan): void
+    {
+        $this->client->put($this->path('trunks', (string) $vlan));
+    }
+
+    public function removeTrunk(int $vlan): void
+    {
+        $this->client->delete($this->path('trunks', (string) $vlan));
+    }
+
+    /** XO recreates this VIF. Use the replacement ID returned by the task. */
+    public function changeMac(string $mac, bool $sync = false): Task
+    {
+        return $this->action('change_mac', ['MAC' => $mac], $sync);
+    }
 }

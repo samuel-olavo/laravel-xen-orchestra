@@ -172,4 +172,14 @@ class Pool extends Model
 
         return new VirtualMachine((array) $response->json(), $this->client);
     }
+
+    public function rollingUpdatePrecheck(): array
+    {
+        return (array) $this->client->get($this->path('rolling_update_precheck'));
+    }
+
+    public function restoreRollingUpdateItem(array $item, bool $sync = false): Task
+    {
+        return $this->action('restore_rolling_update_item', $item, $sync);
+    }
 }

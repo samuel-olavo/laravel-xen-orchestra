@@ -253,4 +253,14 @@ class VirtualMachine extends Model
 
         return $this;
     }
+
+    public function convertToTemplate(bool $sync = false): Task
+    {
+        return $this->action('convert_to_template', [], $sync);
+    }
+
+    public function ejectCd(array $vbdIds = [], bool $sync = false): Task
+    {
+        return $this->action('eject_cd', $vbdIds === [] ? [] : ['vbdIds' => $vbdIds], $sync);
+    }
 }

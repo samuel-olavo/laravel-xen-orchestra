@@ -1,4 +1,4 @@
-# Laravel Xen Orchestra 1.3.0
+# Laravel Xen Orchestra 1.4.0
 
 Laravel client for the Xen Orchestra REST API: infrastructure, backups, identity/RBAC administration, asynchronous tasks, binary transfers and events.
 
@@ -48,7 +48,7 @@ $vms = Xo::vms()->fields(['name_label', 'power_state'])->limit(100)->get();
 
 Laravel 11 is not supported: its security support ended on 12 March 2026, and Composer refuses to resolve `illuminate/*` 11.x against the advisory database.
 
-Version **1.3.0** targets `@xen-orchestra/rest-api` **0.43.1**, shipped with XO **6.11.0** ([reference commit](https://github.com/vatesfr/xen-orchestra/commit/ed86fbec1730ed7a1668e695f9649f117b6aa9e0)). See the [coverage table](docs/rest-api-0.43.md), [1.3 additions and migration notes](docs/usage-1.3.md), [1.2 additions](docs/usage-1.2.md), [1.1 additions](docs/usage-1.1.md), [base usage guide](docs/usage-1.0.md) and [migration notes](CHANGELOG.md). Contracts are tested with a fake transport; live-appliance integration has not been verified.
+Version **1.4.0** targets `@xen-orchestra/rest-api` **0.45.1**, shipped with XO **6.12.0** ([reference commit](https://github.com/vatesfr/xen-orchestra/commit/e1d28b043aad08bc32f95ecd3073a515fe5b5fab)). See the [coverage table](docs/rest-api-0.45.md), [1.4 guide and Swagger comparison](docs/usage-1.4.md), [1.3 additions and migration notes](docs/usage-1.3.md), [1.2 additions](docs/usage-1.2.md), [1.1 additions](docs/usage-1.1.md), [base usage guide](docs/usage-1.0.md) and [migration notes](CHANGELOG.md). Contracts are tested with a fake transport; live-appliance integration has not been verified.
 
 
 ## Installation
